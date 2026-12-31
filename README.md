@@ -61,11 +61,21 @@ ORDER BY ventas_usd DESC;
 
 Un ticket puede incluir varias categorías. Para obtener el total de tickets de la muestra, calcula el recuento distinto sin agrupar por categoría.
 
+## Análisis en Python · v0.2.0
+
+El [notebook de ventas y recompra](notebooks/0.2.0_conexion_bigquery.ipynb) resume ventas, líneas y tickets por mes. El ticket promedio divide las ventas entre los tickets distintos. Las líneas por ticket miden el tamaño de la cesta en líneas, no en unidades.
+
+**¿Cuántos hogares volvieron?** De 2.469 hogares identificados, 2.435 compraron en al menos dos fechas distintas (98,62 %). Varios tickets el mismo día cuentan como una sola fecha. La tasa describe el período completo de esta muestra de compradores frecuentes.
+
+La tabla RFM une los datos por `household_id` con una validación uno a uno. La recencia mide los días desde la última compra de cada hogar hasta la última fecha observada en la muestra. La frecuencia cuenta tickets distintos y el valor monetario suma el gasto en USD. La segmentación y la predicción con datos reales quedan pendientes.
+
+Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. Cada consulta tiene un límite de 100 MiB facturables y puede consumir cuota. La versión pública conserva solo resultados agregados y gráficas.
+
 ## Próximas entregas
 
 - [x] Ingesta, perfilado, validación de llaves y creación de la vista en BigQuery.
 - [ ] Completar el análisis de promociones y documentar el criterio de compra válida.
-- [ ] Construir el modelo dimensional, los KPI y el tablero en Looker Studio.
+- [ ] Construir el modelo dimensional y el tablero de KPI en Looker Studio.
 - [ ] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
 - [ ] Probar Cloud Run y Cloud Scheduler con una fuente actualizable.
 
