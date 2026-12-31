@@ -61,13 +61,25 @@ ORDER BY ventas_usd DESC;
 
 Un ticket puede incluir varias categorías. Para obtener el total de tickets de la muestra, calcula el recuento distinto sin agrupar por categoría.
 
-## Análisis en Python · v0.2.0
+## Análisis en Python · v0.3.0
 
-El [notebook de ventas y recompra](notebooks/0.2.0_conexion_bigquery.ipynb) resume ventas, líneas y tickets por mes. El ticket promedio divide las ventas entre los tickets distintos. Las líneas por ticket miden el tamaño de la cesta en líneas, no en unidades.
+El [notebook de ventas y recompra](notebooks/0.3.0_segmentacion_rfm.ipynb) resume ventas, líneas y tickets por mes. El ticket promedio divide las ventas entre los tickets distintos. Las líneas por ticket miden el tamaño de la cesta en líneas, no en unidades.
 
 **¿Cuántos hogares volvieron?** De 2.469 hogares identificados, 2.435 compraron en al menos dos fechas distintas (98,62 %). Varios tickets el mismo día cuentan como una sola fecha. La tasa describe el período completo de esta muestra de compradores frecuentes.
 
-La tabla RFM une los datos por `household_id` con una validación uno a uno. La recencia mide los días desde la última compra de cada hogar hasta la última fecha observada en la muestra. La frecuencia cuenta tickets distintos y el valor monetario suma el gasto en USD. La segmentación y la predicción con datos reales quedan pendientes.
+La tabla RFM une los datos por `household_id` con una validación uno a uno. La recencia mide los días desde la última compra de cada hogar hasta la última fecha observada en la muestra. La frecuencia cuenta tickets distintos y el valor monetario suma las ventas registradas en USD asociadas al hogar (pueden incluir reembolsos de fabricantes; no equivalen necesariamente al dinero pagado por el cliente). La segmentación es descriptiva; la predicción queda pendiente.
+
+**Segmentación RFM.** Puntajes de 1 a 4 mediante rangos percentiles, invirtiendo la recencia; reglas exploratorias, no una predicción de abandono.
+
+| Segmento | Hogares |
+|---|---:|
+| Campeones | 774 |
+| Frecuentes activos | 118 |
+| Frecuentes en riesgo | 335 |
+| Recientes de baja frecuencia | 352 |
+| Otros hogares | 890 |
+
+Los 335 hogares frecuentes en riesgo son candidatos para evaluar una campaña de reactivación. El siguiente paso es validar el criterio con cortes históricos y observar compras posteriores.
 
 Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. Cada consulta tiene un límite de 100 MiB facturables y puede consumir cuota. La versión pública conserva solo resultados agregados y gráficas.
 

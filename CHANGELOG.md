@@ -1,5 +1,11 @@
 # Historial del proyecto
 
+## 0.3.0 · 31 de diciembre de 2026
+
+- Segmentación RFM mediante puntajes percentiles y cinco grupos de negocio.
+- 2.469 hogares clasificados; 335 frecuentes en riesgo y 774 campeones.
+- Salida pública agregada, sin resultados individuales. Pendiente validar inactividad en ventanas históricas.
+
 ## 0.2.0
 
 - Conexión de Python a BigQuery mediante ADC y análisis mensual de ventas, ticket promedio y líneas por ticket.
