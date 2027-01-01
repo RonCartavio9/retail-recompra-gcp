@@ -1,5 +1,11 @@
 # Historial del proyecto
 
+## 0.4.0 · Inactividad a 30 días
+
+- Notebook comentado en ocho partes con validación temporal, coeficientes y correlaciones.
+- Comparación de cuatro modelos con 246 cupos y resultados agregados.
+- El modelo completo identificó cuatro inactivos adicionales frente a la regla de recencia en diciembre.
+
 ## 0.3.0 · 31 de diciembre de 2026
 
 - Segmentación RFM mediante puntajes percentiles y cinco grupos de negocio.

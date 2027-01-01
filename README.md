@@ -4,6 +4,21 @@
 
 Proyecto de portafolio en desarrollo · Google Cloud · BigQuery · GoogleSQL · Python
 
+## Predicción de inactividad a 30 días
+
+[Ver el notebook comentado 0.4.0](notebooks/0.4.0_inactividad_30d.ipynb)
+
+Con información hasta el 30 de noviembre de 2017, ¿qué hogares priorizar si solo podemos contactar a 246? Entrenamos con tres cortes de agosto a octubre. Del 1 al 30 de diciembre, 424 de los 2.463 hogares de validación quedaron inactivos.
+
+| Indicadores | Inactivos identificados entre 246 | Precisión |
+|---|---:|---:|
+| Recencia | 156 | 63,41 % |
+| Recencia y frecuencia | 161 | 65,45 % |
+| Recencia y gasto | 159 | 64,63 % |
+| Recencia, frecuencia y gasto | 160 | 65,04 % |
+
+La regla de recencia y el modelo completo coincidieron en 206 hogares. En los 40 cupos restantes, el modelo identificó 26 inactivos y la regla 22. Falta comprobar la estabilidad en otros períodos y medir el efecto de una campaña. Para reproducir el modelo, instala también las dependencias de [requirements.txt](requirements.txt).
+
 ## Alcance y datos
 
 [The Complete Journey](https://bradleyboehmke.github.io/completejourney/articles/completejourney.html), estudio de 84.51° distribuido mediante el paquete de Brad Boehmke y Steven M. Mortimer. El análisis cubre 2017 según la zona horaria de origen, America/New_York. Cada fila representa una línea de ticket. Un hogar puede comprar varias veces y en distintas tiendas. La muestra de compradores frecuentes limita la generalización a toda una cadena.
@@ -67,7 +82,7 @@ El [notebook de ventas y recompra](notebooks/0.3.0_segmentacion_rfm.ipynb) resum
 
 **¿Cuántos hogares volvieron?** De 2.469 hogares identificados, 2.435 compraron en al menos dos fechas distintas (98,62 %). Varios tickets el mismo día cuentan como una sola fecha. La tasa describe el período completo de esta muestra de compradores frecuentes.
 
-La tabla RFM une los datos por `household_id` con una validación uno a uno. La recencia mide los días desde la última compra de cada hogar hasta la última fecha observada en la muestra. La frecuencia cuenta tickets distintos y el valor monetario suma las ventas registradas en USD asociadas al hogar (pueden incluir reembolsos de fabricantes; no equivalen necesariamente al dinero pagado por el cliente). La segmentación es descriptiva; la predicción queda pendiente.
+La tabla RFM une los datos por `household_id` con una validación uno a uno. La recencia mide los días desde la última compra de cada hogar hasta la última fecha observada en la muestra. La frecuencia cuenta tickets distintos y el valor monetario suma las ventas registradas en USD asociadas al hogar (pueden incluir reembolsos de fabricantes; no equivalen necesariamente al dinero pagado por el cliente). La segmentación es descriptiva. La versión 0.4.0 evalúa la predicción por separado.
 
 **Segmentación RFM.** Puntajes de 1 a 4 mediante rangos percentiles, invirtiendo la recencia; reglas exploratorias, no una predicción de abandono.
 
@@ -79,7 +94,7 @@ La tabla RFM une los datos por `household_id` con una validación uno a uno. La 
 | Recientes de baja frecuencia | 352 |
 | Otros hogares | 890 |
 
-Los 335 hogares frecuentes en riesgo son candidatos para evaluar una campaña de reactivación. El siguiente paso es validar el criterio con cortes históricos y observar compras posteriores.
+Los 335 hogares frecuentes en riesgo son candidatos para evaluar una campaña de reactivación. La versión 0.4.0 evalúa por separado la inactividad a 30 días con un cupo fijo.
 
 Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. Cada consulta tiene un límite de 100 MiB facturables y puede consumir cuota. La versión pública conserva solo resultados agregados y gráficas.
 
@@ -88,11 +103,11 @@ Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matpl
 - [x] Ingesta, perfilado, validación de llaves y creación de la vista en BigQuery.
 - [ ] Completar el análisis de promociones y documentar el criterio de compra válida.
 - [ ] Construir el modelo dimensional y el tablero de KPI en Looker Studio.
-- [ ] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
+- [x] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
 - [ ] Probar Cloud Run y Cloud Scheduler con una fuente actualizable.
 
 ### Experimento independiente con datos sintéticos
 
-[Simulación en Python](simulacion.py) · [Pruebas](test_simulacion.py). Con 61 contactos disponibles entre 610 hogares elegibles, la recencia identificó 30 casos de inactividad y la regresión logística 27. Es una prueba de metodología con datos generados. Queda pendiente validarla en el estudio real y en varios cortes temporales.
+[Simulación en Python](simulacion.py) · [Pruebas](test_simulacion.py). Con 61 contactos disponibles entre 610 hogares elegibles, la recencia identificó 30 casos de inactividad y la regresión logística 27. Es una prueba de metodología con datos generados. La evaluación con datos del estudio se presenta en la versión 0.4.0.
 
 [Historial del proyecto](CHANGELOG.md)
