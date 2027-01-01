@@ -1,5 +1,11 @@
 # Historial del proyecto
 
+## 0.5.0 · Ingeniería de variables
+
+- Ocho indicadores nuevos y controles de fechas, duplicados y valores ausentes.
+- Seis cortes en BigQuery y tres validaciones temporales con ventanas móviles de entrenamiento.
+- Comparación de cuatro modelos y gráfico de aciertos adicionales por corte.
+
 ## 0.4.0 · Inactividad a 30 días
 
 - Notebook comentado en ocho partes con validación temporal, coeficientes y correlaciones.

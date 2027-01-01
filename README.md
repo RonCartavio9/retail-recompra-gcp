@@ -4,6 +4,22 @@
 
 Proyecto de portafolio en desarrollo · Google Cloud · BigQuery · GoogleSQL · Python
 
+## 0.5.0 · Hábitos de compra e inactividad
+
+[Notebook explicado paso a paso](notebooks/0.5.0_feature_engineering.ipynb) · [Consulta en GoogleSQL](05_variables.sql)
+
+¿Importa cuánto se retrasa un hogar respecto a su ritmo habitual? Con seis cortes mensuales preparamos ocho indicadores de actividad, gasto, intervalos, categorías y descuentos de tienda. Comparamos regresiones logísticas con los mismos cupos en cada fecha.
+
+| Corte de 2017 | Cupos | Aciertos con recencia y frecuencia | Aciertos con el modelo ampliado |
+|---|---:|---:|---:|
+| 30 de septiembre | 244 | 162 | 162 |
+| 31 de octubre | 245 | 151 | 152 |
+| 30 de noviembre | 246 | 161 | 168 |
+
+En noviembre la precisión subió del 65,45 % al 68,29 %. Siete de los ocho aciertos adicionales se concentraron en el último corte. Falta comprobar la estabilidad en un período nuevo y medir el efecto de contactar a los hogares.
+
+La consulta está incluida en el notebook. Usa la vista del proyecto en US y un límite de 100 MiB. Las filas individuales se mantienen fuera del repositorio.
+
 ## Predicción de inactividad a 30 días
 
 [Ver el notebook comentado 0.4.0](notebooks/0.4.0_inactividad_30d.ipynb)
