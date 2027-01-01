@@ -1,5 +1,11 @@
 # Historial del proyecto
 
+## 0.9.0 - Dashboard y automatización local
+
+- Cuatro páginas de Looker Studio con filtros por mes, corte, segmento, modelo y recuperación.
+- Dos verificaciones de 63 filas contra BigQuery y ocho pruebas locales.
+- Dockerfile y plan opcional de Cloud Run Jobs y Cloud Scheduler sin activar facturación.
+
 ## Notebook maestro · Análisis integral
 
 - Una conexión, 18 capítulos y comprobación de los cuatro resúmenes agregados.

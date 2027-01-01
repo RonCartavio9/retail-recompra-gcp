@@ -2,6 +2,8 @@
 
 **[Empezar aquí · Notebook maestro de análisis integral](notebooks/01_analisis_integral_retail.ipynb)**
 
+[Automatización y tablero](AUTOMATIZACION.md) | [Proceso en Python](pipeline.py) | [Plan de despliegue](desplegar.py)
+
 Una sola sesión de Python recorre el caso de 2017 desde los tickets hasta el costo de una campaña. Puedes leer los resultados sin ejecutar consultas. En VS Code abre el esquema del notebook para saltar entre los 18 capítulos.
 
 | Capítulos | Decisión | Resultado |
@@ -149,12 +151,13 @@ Los 335 hogares frecuentes en riesgo son candidatos para evaluar una campaña de
 
 Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. Cada consulta tiene un límite de 100 MiB facturables y puede consumir cuota. La versión pública conserva solo resultados agregados y gráficas.
 
-## Próximas entregas
+## Estado del proyecto
 
 - [x] Ingesta, perfilado, validación de llaves y creación de la vista en BigQuery.
 - [ ] Completar el análisis de promociones y documentar el criterio de compra válida.
 - [x] Comparar modelos, simular el margen y verificar cuatro tablas agregadas en BigQuery.
-- [ ] Construir el tablero de KPI en Looker Studio.
+- [x] Construir cuatro páginas de Looker Studio con filtros y validar sus resultados.
+- [x] [Automatizar y probar el proceso local y preparar Cloud Run y Scheduler](AUTOMATIZACION.md).
 - [x] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
 - [ ] Probar Cloud Run y Cloud Scheduler con una fuente actualizable.
 
