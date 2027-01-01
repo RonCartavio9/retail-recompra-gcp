@@ -1,5 +1,24 @@
 # Recompra en supermercados con BigQuery
 
+**[Empezar aquí · Notebook maestro de análisis integral](notebooks/01_analisis_integral_retail.ipynb)**
+
+Una sola sesión de Python recorre el caso de 2017 desde los tickets hasta el costo de una campaña. Puedes leer los resultados sin ejecutar consultas. En VS Code abre el esquema del notebook para saltar entre los 18 capítulos.
+
+| Capítulos | Decisión | Resultado |
+|---|---|---|
+| 01–05 | Validar ventas y catálogo | 155.848 tickets conciliados |
+| 06–09 | Medir recompra y definir inactividad | 424 inactivos de 2.463 en la evaluación de noviembre |
+| 10–13 | Comparar con la regla de recencia | 160 aciertos con RFM frente a 156 |
+| 14–15 | Evaluar hábitos y algoritmos | Random Forest identifica 489 casos en 735 cupos |
+| 16–18 | Simular costos y preparar el tablero | 15 compras adicionales para cubrir los costos supuestos |
+
+[Preparar BigQuery](REPRODUCIR.md) · [Dependencias del maestro](requirements_modelos.txt) · [Diccionario de las cuatro fuentes](GUIA_DATOS.md) · [Historial](CHANGELOG.md)
+
+Los notebooks 0.2.0 a 0.7.0 se conservan como versiones históricas. Para reproducir el análisis completo basta con el maestro y la vista configurada. La carga en BigQuery sigue separada para evitar escrituras al ejecutar el análisis.
+
+## Contexto del estudio
+
+
 **¿Qué ventas se pierden al cruzar los tickets con un catálogo incompleto?** En esta muestra, un `INNER JOIN` excluye 4.836 líneas por USD 172,57. La vista conserva esas ventas y permite identificarlas antes de calcular indicadores por categoría.
 
 Proyecto de portafolio en desarrollo · Google Cloud · BigQuery · GoogleSQL · Python

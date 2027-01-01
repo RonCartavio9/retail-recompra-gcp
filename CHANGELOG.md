@@ -1,5 +1,10 @@
 # Historial del proyecto
 
+## Notebook maestro · Análisis integral
+
+- Una conexión, 18 capítulos y comprobación de los cuatro resúmenes agregados.
+- Se conserva la ruta de las seis versiones anteriores para mantener los enlaces existentes.
+
 ## 0.7.0 · Simulación económica y datos de negocio
 
 - Cuatro escenarios por algoritmo con cupones, costos de contacto, margen y equilibrio.
