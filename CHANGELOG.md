@@ -1,5 +1,15 @@
 # Historial del proyecto
 
+## 0.7.0 · Simulación económica y datos de negocio
+
+- Cuatro escenarios por algoritmo con cupones, costos de contacto, margen y equilibrio.
+- Cuatro tablas de BigQuery, 63 filas verificadas y guía de reproducción con datos agregados.
+
+## 0.6.0 · Comparación de modelos
+
+- Regresión logística, Random Forest y XGBoost con tres cortes temporales y once indicadores.
+- Métricas de selección y discriminación, segmentación histórica y gráficos.
+
 ## 0.5.0 · Ingeniería de variables
 
 - Ocho indicadores nuevos y controles de fechas, duplicados y valores ausentes.

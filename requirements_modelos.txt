@@ -1,0 +1,8 @@
+numpy==2.6.0
+pandas==2.3.3
+scikit-learn==1.10.0
+scipy==1.18.1
+xgboost==3.1.2
+matplotlib==3.11.2
+google-cloud-bigquery[pandas]==3.47.2
+ipykernel

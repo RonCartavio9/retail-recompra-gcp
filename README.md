@@ -4,6 +4,22 @@
 
 Proyecto de portafolio en desarrollo · Google Cloud · BigQuery · GoogleSQL · Python
 
+## 0.6.0 y 0.7.0 · Selección de hogares y costo de una campaña
+
+[Comparar algoritmos](notebooks/0.6.0_comparacion_modelos.ipynb) · [Simular una oferta](notebooks/0.7.0_impacto_economico.ipynb) · [Consultar el diccionario y reproducir las tablas](GUIA_DATOS.md)
+
+Si solo podemos contactar al 10 % de los hogares, ¿qué modelo detecta más casos de inactividad a 30 días? Cada mes se entrena con los tres cortes anteriores y se evalúa con el mismo número de cupos por algoritmo.
+
+| Modelo | Septiembre · 244 | Octubre · 245 | Noviembre · 246 | Aciertos / 735 | Precisión ponderada |
+|---|---:|---:|---:|---:|---:|
+| Random Forest | 163 | 152 | 174 | 489 | 66,53 % |
+| Regresión logística | 162 | 152 | 168 | 482 | 65,58 % |
+| XGBoost | 157 | 151 | 170 | 478 | 65,03 % |
+
+**Candidato para el piloto.** Random Forest gana siete aciertos frente a la logística y seis proceden de noviembre. Los hogares pueden repetirse entre meses. Falta comprobar el resultado en un período nuevo.
+
+**¿Qué tendría que lograr la oferta?** En noviembre, con USD 0,10 por contacto, cupón de USD 2, margen del 30 % y canje del 40 % entre quienes volverían por su cuenta, la simulación requiere 15 compras adicionales para cubrir costos. La rentabilidad real queda pendiente de un experimento con grupo de control.
+
 ## 0.5.0 · Hábitos de compra e inactividad
 
 [Notebook explicado paso a paso](notebooks/0.5.0_feature_engineering.ipynb) · [Consulta en GoogleSQL](05_variables.sql)
@@ -118,7 +134,8 @@ Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matpl
 
 - [x] Ingesta, perfilado, validación de llaves y creación de la vista en BigQuery.
 - [ ] Completar el análisis de promociones y documentar el criterio de compra válida.
-- [ ] Construir el modelo dimensional y el tablero de KPI en Looker Studio.
+- [x] Comparar modelos, simular el margen y verificar cuatro tablas agregadas en BigQuery.
+- [ ] Construir el tablero de KPI en Looker Studio.
 - [x] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
 - [ ] Probar Cloud Run y Cloud Scheduler con una fuente actualizable.
 
