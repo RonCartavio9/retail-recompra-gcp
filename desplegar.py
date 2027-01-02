@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 def plan(programar=False):
     runtime = f'retail-lector@{PROJECT}.iam.gserviceaccount.com'
     scheduler = f'retail-reloj@{PROJECT}.iam.gserviceaccount.com'
-    image = f'{REGION}-docker.pkg.dev/{PROJECT}/retail/{JOB}:v09'
+    image = f'{REGION}-docker.pkg.dev/{PROJECT}/retail/{JOB}:v1'
     region = f'--region={REGION}'
     yield ['builds', 'submit', '.', '--tag', image, region]
     yield ['run', 'jobs', 'deploy', JOB, region, '--image', image,
@@ -42,12 +42,12 @@ def main():
             shutil.copyfile(ROOT / name, Path(tmp) / name)
         if args.aplicar:
             enabled = subprocess.check_output(
-                ['gcloud', 'billing', 'projects', 'describe', PROJECT,
+                [shutil.which('gcloud.cmd') or shutil.which('gcloud') or 'gcloud', 'billing', 'projects', 'describe', PROJECT,
                  '--format=value(billingEnabled)'], text=True).strip()
             if enabled.lower() != 'true':
                 raise SystemExit('Proyecto sin facturación activa. No se despliega.')
         for step in plan(args.programar):
-            command = ['gcloud', '--project='+PROJECT, *step]
+            command = [shutil.which('gcloud.cmd') or shutil.which('gcloud') or 'gcloud', '--project='+PROJECT, *step]
             print(command, flush=True)
             if args.aplicar:
                 subprocess.run(command, cwd=tmp, check=True)

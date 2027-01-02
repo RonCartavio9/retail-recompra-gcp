@@ -1,0 +1,21 @@
+name: Verificar contenedor
+on:
+  push:
+    branches: [main]
+    paths: ['*.py', '*.txt', 'Dockerfile', '.dockerignore', '.github/workflows/contenedor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t recompra-local .
+      - run: docker run --rm --network none recompra-local --help
+      - name: Pruebas sin red ni credenciales
+        run: docker run --rm --network none -v "$GITHUB_WORKSPACE:/estudio:ro" -w /estudio --entrypoint python recompra-local -B -m unittest -v
+      - run: docker run --rm --network none -v "$GITHUB_WORKSPACE:/estudio:ro" -w /estudio --entrypoint python recompra-local -B cargar_agregados.py
