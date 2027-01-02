@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recompra · Decisión de campaña</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102d35;color:#102d35;font:clamp(16px,1.45vw,23px)/1.5 system-ui}main{max-width:1100px;margin:auto;padding:3vw 16px}section{background:#faf8ef;padding:clamp(24px,5vw,65px);border-radius:16px;margin-bottom:22px;border-top:8px solid #42c4a4}h1,h2{font:600 clamp(32px,4.9vw,62px)/1.06 Georgia;letter-spacing:-.035em;margin:.42em 0}small{font-weight:700;letter-spacing:.13em;color:#146955}strong,output{color:#046550}aside{padding:1em;background:#dff1e9;border-left:5px solid #20816b;margin-top:1.3em}article{display:flex;flex-wrap:wrap;gap:14px;margin:1.6em 0}article div{flex:1;min-width:155px;background:#102d35;color:white;padding:18px;border-radius:10px;font-size:.85em}b{display:block;font-size:1.8em;color:#82e9c7}i{display:block;width:var(--w);height:14px;background:#22836c;margin:4px 0 16px}input{width:100%;accent-color:#056550}a{color:inherit}summary{cursor:pointer;font-weight:bold}details{padding:14px 0;border-bottom:1px solid #c7d4cb}output{font-weight:700}nav{color:#fff;display:flex;justify-content:space-between;margin-bottom:15px;font-size:.8em}button{background:none;color:white;border:1px solid;border-radius:5px;padding:6px 13px;cursor:pointer}@media print{nav{display:none}main{padding:0}section{break-after:page;margin:0;padding:18px}body{font-size:15px;background:white}h1,h2{font-size:36px}*{print-color-adjust:exact}section:last-child{break-after:auto}}
+</style>
+<main>
+<nav>RETAIL &nbsp; / &nbsp; 2017 &nbsp; · &nbsp; 1.0 <button onclick="print()">Imprimir o guardar PDF</button></nav>
+<section><small>01 &nbsp; / &nbsp; DECISIÓN COMERCIAL</small>
+<h1>¿A qué hogares ofrecer un incentivo para que vuelvan?</h1>
+<p>Con presupuesto para contactar al 10 % de los hogares, proponemos probar Random Forest para priorizar a quienes podrían pasar 30 días sin comprar.</p>
+<article><div><b>246</b>cupos en noviembre</div><div><b>174</b>inactivos identificados</div><div><b>15</b>compras extra para cubrir costos</div></article>
+<aside><strong>Recomendación</strong> · Hacer un piloto con grupo de control. El modelo identifica riesgo. Solo el experimento permitirá atribuir compras al incentivo.</aside></section>
+<section><small>02 &nbsp; / &nbsp; VENTAS Y RECOMPRA</small>
+<h2>La mayoría compra en varios días del mes</h2>
+<article><div><b>USD 4,60 M</b>ventas anuales</div><div><b>155.848</b>tickets registrados</div><div><b>USD 29,49</b>ticket promedio</div></article>
+<p>El <strong>82,68 %</strong> de las observaciones de hogar y mes con compra registra actividad en al menos dos días distintos. Un hogar que compra en varios meses aparece en cada uno.</p>
+<p>El ticket medio fue de USD 69,96 cuando coincidieron descuento de tienda y cupón, frente a USD 9,22 sin descuento. Las cestas grandes tienen más oportunidades de incluir descuentos. La diferencia por sí sola no mide su impacto.</p>
+<aside>Conservamos los 478 tickets de importe cero como actividad registrada. Al exigir pago positivo quedan 155.370 tickets y el promedio sube a USD 29,58.</aside></section>
+<section><small>03 &nbsp; / &nbsp; SEGMENTACIÓN RFM</small><h2>La inactividad varía según el historial de compra</h2>
+<p>Clasificamos los hogares por días desde la última compra, frecuencia y gasto. Las barras muestran el porcentaje sin compras en los 30 días posteriores al 30 de noviembre.</p>
+Otros hogares · 343 de 899 · 38,15 %<i style="--w:38.15%"></i>
+Recientes de baja frecuencia · 37 de 324 · 11,42 %<i style="--w:11.42%"></i>
+Frecuentes en riesgo · 34 de 303 · 11,22 %<i style="--w:11.22%"></i>
+Frecuentes activos · 3 de 117 · 2,56 %<i style="--w:2.56%"></i>
+Campeones · 7 de 820 · 0,85 %<i style="--w:.85%"></i>
+<aside>Contactar a los 899 del primer grupo excedería los 246 cupos. Por eso necesitamos ordenar hogares por riesgo individual.</aside></section>
+<section><small>04 &nbsp; / &nbsp; VALIDACIÓN TEMPORAL</small><h2>Random Forest identificó siete casos más que la regresión logística</h2>
+<p>Entrenamos con los tres cortes previos y evaluamos septiembre, octubre y noviembre. Cada modelo dispuso de 735 selecciones acumuladas. Un hogar podía repetirse entre meses.</p>
+Random Forest · 489 aciertos · 66,53 %<i style="--w:66.53%"></i>
+Regresión logística · 482 · 65,58 %<i style="--w:65.58%;background:#758d91"></i>
+XGBoost · 478 · 65,03 %<i style="--w:65.03%;background:#758d91"></i>
+<aside>En noviembre acertó en 174 de 246 selecciones (70,73 %) y detectó 174 de los 424 inactivos (41,04 %). La ventaja es pequeña. Hay que repetir la evaluación en fechas nuevas.</aside></section>
+<section><small>05 &nbsp; / &nbsp; SIMULADOR DE NOVIEMBRE</small><h2>¿Cuánto tendría que cambiar la conducta de compra?</h2>
+<p>Suponemos un margen del 30 %, USD 0,10 por contacto y un cupón de USD 2. De los 72 que volverían por su cuenta, el 40 % usaría el cupón.</p>
+<label for="tasa">Recuperación hipotética de los 174 inactivos · <output id="porcentaje">10 %</output></label>
+<input id="tasa" type="range" min="0" max="30" value="10" step="1">
+<article><div><b id="compras">17,4</b>compras esperadas</div><div><b id="costo">117,00</b>costo en USD</div><div><b id="neto">18,71</b>neto en USD</div><div><b id="roi">15,99 %</b>ROI simulado</div></article>
+<aside>Los contactos y canjes orgánicos cuestan USD 82,20. Cada compra adicional aporta unos USD 5,80 después del cupón. Se necesitan al menos 15 compras. Las fracciones representan promedios esperados.</aside></section>
+<section><small>06 &nbsp; / &nbsp; PILOTO Y REPASO</small><h2>Cómo comprobar si la campaña funciona</h2>
+<p>Con datos actuales, ordenar los hogares elegibles y asignar al azar dentro del grupo de alto riesgo quién recibe la oferta y quién queda como control. Calcular antes el tamaño de muestra. Comparar la recompra a 30 días y el margen por hogar asignado, incluidos los costos de contacto y canje.</p>
+<p><strong>Escalar solo si el beneficio incremental justifica el gasto</strong> teniendo en cuenta la incertidumbre del experimento.</p>
+<details><summary>¿Cómo evitamos usar información futura?</summary>Las once variables usan compras hasta el corte. Los 30 días posteriores solo definen la etiqueta. La imputación se ajusta dentro del entrenamiento.</details>
+<details><summary>¿Qué significa un lift de 4,11?</summary>En noviembre, la proporción de inactivos en la selección fue 4,11 veces la proporción en la población. No equivale a multiplicar ventas por cuatro.</details>
+<details><summary>¿Qué hace el proceso automático?</summary>Python reconstruye el estudio de 2017 y coteja 63 filas de BigQuery. El plan de Cloud Run y Scheduler queda sin activar. Repetir el estudio no genera ventas nuevas.</details>
+<p><a href="https://github.com/RonCartavio9/retail-recompra-gcp">Código y datos agregados</a> · <a href="https://datastudio.google.com/reporting/4c6811a9-54cb-4592-ba3c-1e4f1d5aca50/page/OUFGG">Looker Studio</a></p></section></main>
+<script>
+const campo=id=>document.getElementById(id);
+function calcular(){
+ const t=Number(campo('tasa').value), n=174*t/100, c=82.2+2*n, g=n*25.9984372931*.30-c;
+ const formato=(x,d=2)=>x.toFixed(d).replace('.',',');
+ campo('porcentaje').textContent=t+' %';
+ campo('compras').textContent=formato(n,1);
+ campo('costo').textContent=formato(c);
+ campo('neto').textContent=formato(g);
+ campo('roi').textContent=formato(g*100/c)+' %';
+}
+campo('tasa').oninput=calcular; calcular();
+</script></html>

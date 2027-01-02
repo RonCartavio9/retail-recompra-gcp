@@ -55,3 +55,19 @@ Proyecto **retail-recompra-gcp**, conjunto **recompra**. Cada tabla responde una
 - Random Forest encuentra 174 de los 424 entre 246 seleccionados. Precisión del 70,73 %, cobertura del 41,04 % y lift de 4,11.
 - Con recuperación hipotética del 10 %, el escenario de Random Forest da USD 117 de costo y USD 18,71 de contribución adicional. Con recuperación nula pierde USD 82,20.
 - Los tres cortes ya se utilizaron para elegir el modelo. El siguiente control estadístico requiere datos posteriores. Para medir efecto comercial se necesita un piloto aleatorio con control. No se ha enviado ninguna oferta.
+
+## 5. Promociones y definición de compra
+
+[Consulta por cesta](07_promociones.sql) ejecutada sobre transacciones de 2017 con un límite independiente de 128 MiB. Un descuento de tienda se identifica por retail_disc distinto de cero. Un cupón se identifica por coupon_disc o coupon_match_disc distinto de cero. Se agrupan las líneas de cada cesta antes de clasificarla. Ambos mecanismos pueden aparecer en artículos distintos.
+
+| Mecanismo observado | Tickets | Importe cero | Ventas USD | Media USD |
+|---|---:|---:|---:|---:|
+| Solo tienda | 120.894 | 13 | 3.691.902,72 | 30,54 |
+| Sin descuento registrado | 25.127 | 457 | 231.612,11 | 9,22 |
+| Tienda y cupón | 9.562 | 0 | 668.993,28 | 69,96 |
+| Solo cupón | 265 | 8 | 3.531,47 | 13,33 |
+| Total | 155.848 | 478 | 4.596.039,58 | 29,49 |
+
+El análisis histórico cuenta como actividad toda cesta registrada, incluso con importe cero. Usa el importe de sales_value sin volver a restar descuentos. No hubo cestas negativas. Para medir exclusivamente compras pagadas se exigiría un total positivo por cesta. Quedarían 155.370 tickets por el mismo importe y USD 29,58 por ticket. Cambiar esa definición en el modelo exigiría recalcular cortes y etiquetas.
+
+La diferencia de ticket entre grupos es descriptiva. El tamaño y la composición de la cesta pueden influir en la presencia de descuentos. No se puede inferir cuánto se habría vendido sin la promoción.

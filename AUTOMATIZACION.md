@@ -25,7 +25,7 @@ Las pruebas usan datos sintéticos. El tercer comando imprime el plan completo s
 python pipeline.py
 ```
 
-El proceso no necesita CSV, Jupyter ni claves en el repositorio. El caso se validó dos veces desde Python contra BigQuery con 63 filas coincidentes en cada ejecución y cero tablas creadas. Pasaron las ocho pruebas locales. El contenedor y el despliegue en Google Cloud quedan pendientes de validación.
+El proceso no necesita CSV, Jupyter ni claves en el repositorio. El caso se validó dos veces desde Python contra BigQuery con 63 filas coincidentes en cada ejecución y cero tablas creadas. Pasaron las ocho pruebas locales. En el cierre 1.0.0 se repitió la verificación completa de las 63 filas sin crear tablas. [GitHub Actions](https://github.com/RonCartavio9/retail-recompra-gcp/actions/runs/53248643378) construyó la imagen en Linux, comprobó el inicio con --help y ejecutó las pruebas y la conciliación de los CSV dentro del contenedor sin red. La ejecución real contra BigQuery se hizo desde Python local. Cloud Run y Scheduler permanecen sin desplegar.
 
 | Página | Tabla | Filas | Control principal |
 |---|---|---:|---|
@@ -51,7 +51,7 @@ Antes de aplicar, revisar precios y presupuesto, facturación, identidad activa 
 - Cuenta retail-reloj para Scheduler. El plan le concede roles/run.invoker solo en el trabajo. Conservar el rol de agente de Cloud Scheduler en la cuenta administrada de Google.
 - El operador debe poder consultar la facturación, compilar, desplegar el trabajo, ejecutarlo, administrar su permiso de invocación y crear la programación. Necesita iam.serviceAccounts.actAs en las dos cuentas. No crear claves descargables.
 
-La primera validación del contenedor puede hacerse con Docker desde una carpeta que solo contenga Dockerfile, pipeline.py, cargar_agregados.py y requirements_modelos.txt. Ejecutar `docker build -t recompra-local .` y `docker run --rm recompra-local --help`. El plan de Cloud Build prepara automáticamente esa carpeta temporal.
+Para repetir la validación con Docker desde la raíz, .dockerignore limita el contexto a los archivos del proceso. Ejecutar `docker build -t recompra-local .` y `docker run --rm recompra-local --help`. El plan de Cloud Build prepara automáticamente esa carpeta temporal.
 
 Solo tras autorizar los gastos, `python desplegar.py --aplicar` compila, despliega y ejecuta el trabajo una vez. Con `--aplicar --programar` se repiten esos pasos y después de una ejecución exitosa se crea el horario mediante OAuth y la API v2. La creación del horario es de una sola vez. Para actualizar solo el código usar `--aplicar`. El script no habilita APIs ni vincula facturación.
 

@@ -1,5 +1,9 @@
 # Recompra en supermercados con BigQuery
 
+**Versión 1.0.0 · Estudio histórico de 2017** &nbsp; [Guía de estudio](ESTUDIO.md) · [Presentación con simulador para descargar](https://raw.githubusercontent.com/RonCartavio9/retail-recompra-gcp/main/presentacion.html) · [Prueba de Docker](https://github.com/RonCartavio9/retail-recompra-gcp/actions/runs/53248643378)
+
+Con un cupo del 10 %, Random Forest identificó 489 casos de inactividad en 735 selecciones. La recomendación es probar una campaña con grupo de control. En el escenario de noviembre hacen falta 15 compras adicionales para cubrir los costos supuestos. El análisis y el contenedor se verificaron sin activar Cloud Run ni Scheduler.
+
 **[Empezar aquí · Notebook maestro de análisis integral](notebooks/01_analisis_integral_retail.ipynb)**
 
 [Automatización y tablero](AUTOMATIZACION.md) | [Proceso en Python](pipeline.py) | [Plan de despliegue](desplegar.py)
@@ -188,17 +192,19 @@ La tabla RFM une los datos por `household_id` con una validación uno a uno. La 
 
 Los 335 hogares frecuentes en riesgo son candidatos para evaluar una campaña de reactivación. La versión 0.4.0 evalúa por separado la inactividad a 30 días con un cupo fijo.
 
-Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. Cada consulta tiene un límite de 100 MiB facturables y puede consumir cuota. La versión pública conserva solo resultados agregados y gráficas.
+Para reproducirlo, instala `ipykernel`, `google-cloud-bigquery[pandas]` y `matplotlib` en el entorno del notebook. Configura las credenciales predeterminadas de aplicación (ADC) con `gcloud auth application-default login`. Revisa el proyecto, la vista y la ubicación US antes de ejecutar las consultas. El proceso de Python limita cada consulta a 100 MiB. La consulta independiente de promociones se probó con un tope de 128 MiB. Ambas operaciones consumen cuota. La versión pública conserva solo resultados agregados y gráficas.
 
 ## Estado del proyecto
 
 - [x] Ingesta, perfilado, validación de llaves y creación de la vista en BigQuery.
-- [ ] Completar el análisis de promociones y documentar el criterio de compra válida.
+- [x] [Analizar descuentos y documentar el criterio de compra válida](GUIA_DATOS.md#5-promociones-y-definición-de-compra).
 - [x] Comparar modelos, simular el margen y verificar cuatro tablas agregadas en BigQuery.
 - [x] Construir cuatro páginas de Looker Studio con filtros y validar sus resultados.
 - [x] [Automatizar y probar el proceso local y preparar Cloud Run y Scheduler](AUTOMATIZACION.md).
 - [x] Evaluar segmentación RFM y probabilidad de pasar 30 días sin comprar con datos reales.
-- [ ] Probar Cloud Run y Cloud Scheduler con una fuente actualizable.
+- [x] Construir y probar Docker en GitHub Actions sin credenciales de Google.
+
+**Extensión futura** · Con nuevas transacciones y autorización de facturación, parametrizar las fechas y probar Cloud Run Jobs y Cloud Scheduler. El proceso actual comprueba resultados históricos.
 
 ### Experimento independiente con datos sintéticos
 

@@ -1,5 +1,12 @@
 # Historial del proyecto
 
+## 1.0.0 · Cierre del caso histórico
+
+- Conciliación de promociones por cesta y sensibilidad al excluir importes cero.
+- Construcción de Docker y pruebas aisladas en GitHub Actions. Plan compatible con gcloud.cmd en Windows.
+- [Guía práctica](ESTUDIO.md) y [presentación interactiva](presentacion.html) con cuatro escenarios contrastados.
+- Verificación de BigQuery en lectura. La programación en GCP y una campaña real quedan fuera del alcance sin facturación.
+
 ## 0.9.0 - Dashboard y automatización local
 
 - Cuatro páginas de Looker Studio con filtros por mes, corte, segmento, modelo y recuperación.
