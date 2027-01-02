@@ -6,6 +6,45 @@
 
 Una sola sesión de Python recorre el caso de 2017 desde los tickets hasta el costo de una campaña. Puedes leer los resultados sin ejecutar consultas. En VS Code abre el esquema del notebook para saltar entre los 18 capítulos.
 
+## Dashboard de Looker Studio
+
+[Abrir el informe interactivo](https://datastudio.google.com/reporting/4c6811a9-54cb-4592-ba3c-1e4f1d5aca50/page/OUFGG) · [Consultar las fuentes y métricas](GUIA_DATOS.md)
+
+Las cuatro vistas se pueden consultar aquí sin iniciar sesión. El informe interactivo puede requerir permiso de Google.
+
+**01 · Ventas y recompra.** Diciembre lideró las ventas con **USD 421.720,45**. Selecciona un mes para ver cómo cambian las ventas, los tickets, el ticket medio y la recompra. Un hogar cuenta como recurrente si compra en dos o más días distintos del mismo mes.
+
+![Resumen comercial de 2017 con cuatro indicadores, ventas en orden cronológico y ranking mensual](dashboard-1.png)
+
+<details>
+<summary><strong>02 · ¿Qué segmentos dejaron de comprar?</strong></summary>
+
+En el corte del 30 de noviembre, **7 de 820 hogares** del segmento Campeones pasaron los siguientes 30 días sin comprar (0,85 %). Para comparar segmentos de distinto tamaño, fija el mismo corte y revisa la tasa de inactividad.
+
+![Hogares, inactivos y tasa a 30 días por segmento RFM y fecha de corte](dashboard-2.png)
+
+</details>
+
+<details>
+<summary><strong>03 · ¿Qué modelo aprovechó mejor los cupos?</strong></summary>
+
+En tres cortes con un cupo del 10 % por corte, **Random Forest acertó en 489 de 735 selecciones (66,53 %)**. Son siete aciertos más que la regresión logística. Un mismo hogar puede aparecer en varios cortes.
+
+![Precisión acumulada y resultados mensuales de regresión logística, Random Forest y XGBoost](dashboard-3.png)
+
+</details>
+
+<details>
+<summary><strong>04 · ¿En qué escenario sería rentable la campaña?</strong></summary>
+
+Para Random Forest, pasar del 5 % al 10 % de recuperación supuesta cambia el resultado neto de **−USD 31,74 a +USD 18,71**. Cada fila simula una alternativa. Para medir el efecto real de la campaña haría falta un piloto con grupo de control.
+
+![Simulación de costos, contribución neta y retorno por modelo y recuperación supuesta](dashboard-4.png)
+
+</details>
+
+## Recorrido del notebook
+
 | Capítulos | Decisión | Resultado |
 |---|---|---|
 | 01–05 | Validar ventas y catálogo | 155.848 tickets conciliados |
